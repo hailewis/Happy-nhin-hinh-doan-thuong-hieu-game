@@ -55,24 +55,39 @@ const PlayerView: React.FC<PlayerViewProps> = ({ levels, themeName, onBack, onTo
         // Draw the original image scaled to fit the responsive canvas
         ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
 
-        const blockCount = 6;
         const pixelationFactor = 0.05; // Smaller value = more pixelated
+        
+        const pixelateRect = (x: number, y: number, w: number, h: number) => {
+             // Turn off smoothing for pixelated effect
+            ctx.imageSmoothingEnabled = false;
+            // Draw a tiny version of the rectangle onto itself
+            ctx.drawImage(canvas, x, y, w, h, x, y, w * pixelationFactor, h * pixelationFactor);
+            // Draw the tiny version back up to its original size
+            ctx.drawImage(canvas, x, y, w * pixelationFactor, h * pixelationFactor, x, y, w, h);
+        };
+        
+        const totalBlockCount = 8;
+        const textMaskCount = 2; // Number of blocks shaped to cover text
+        const randomBlockCount = totalBlockCount - textMaskCount;
 
-        for (let i = 0; i < blockCount; i++) {
+        // Generate standard random blocks
+        for (let i = 0; i < randomBlockCount; i++) {
             const rectW = (0.15 + Math.random() * 0.2) * canvas.width;
             const rectH = (0.15 + Math.random() * 0.2) * canvas.height;
             const rectX = Math.random() * (canvas.width - rectW);
             const rectY = Math.random() * (canvas.height - rectH);
-
-            // Turn off smoothing for pixelated effect
-            ctx.imageSmoothingEnabled = false;
-
-            // Draw a tiny version of the rectangle onto itself
-            ctx.drawImage(canvas, rectX, rectY, rectW, rectH, rectX, rectY, rectW * pixelationFactor, rectH * pixelationFactor);
-            
-            // Draw the tiny version back up to its original size
-            ctx.drawImage(canvas, rectX, rectY, rectW * pixelationFactor, rectH * pixelationFactor, rectX, rectY, rectW, rectH);
+            pixelateRect(rectX, rectY, rectW, rectH);
         }
+
+        // Generate long, thin blocks to simulate text masking
+        for (let i = 0; i < textMaskCount; i++) {
+            const rectW = (0.4 + Math.random() * 0.5) * canvas.width; // 40% to 90% width
+            const rectH = (0.05 + Math.random() * 0.1) * canvas.height; // 5% to 15% height
+            const rectX = Math.random() * (canvas.width - rectW);
+            const rectY = Math.random() * (canvas.height - rectH);
+            pixelateRect(rectX, rectY, rectW, rectH);
+        }
+
         // Restore for any other drawing operations
         ctx.imageSmoothingEnabled = true;
         setIsProcessing(false);
