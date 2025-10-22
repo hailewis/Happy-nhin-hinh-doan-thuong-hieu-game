@@ -1,0 +1,5 @@
+{
+  "name": "Nhìn Hình Đoán Thương Hiệu",
+  "description": "Một trò chơi đoán thương hiệu từ những hình ảnh bị che đi một phần. Người dùng có thể tạo các màn chơi bằng cách tải lên logo hoặc hình ảnh sản phẩm và đặt câu trả lời. Người chơi khác sau đó có thể thử thách khả năng nhận diện thương hiệu của mình qua những hình ảnh bị pixel hóa đầy sáng tạo.",
+  "requestFramePermissions": []
+}
